@@ -37,30 +37,17 @@ function paint(e,cur,C,p){const ctx=e.getContext('2d'),d=Math.min(2,devicePixelR
  if(osc){const oy=B+24,oh=62,z=[[0,.6],[.16,.14],[.28,.52],[.46,.2],[.56,.5],[.68,.36],[.8,.72],[1,.86]];ctx.strokeStyle='#25213f';ctx.strokeRect(L,oy,R-L,oh);ctx.strokeStyle='#fbbf24';ctx.lineWidth=2;ctx.beginPath();for(let k=0;k<=p*100;k++){const x=k/100;let j=1;while(j<z.length-1&&z[j][0]<x)j++;const a=z[j-1],b=z[j],u=(x-a[0])/(b[0]-a[0]),v=a[1]+(b[1]-a[1])*u*u*(3-2*u),y=oy+oh-v*oh;k?ctx.lineTo(X(x),y):ctx.moveTo(X(x),y);}ctx.stroke();ctx.lineWidth=1;ctx.fillStyle='#fbbf24';ctx.fillText('Momentum',L+8,oy+17);}
  for(const m of M)if(m[0]==='s'&&p>m[1]){const k=Math.min(N-1,Math.floor(m[1]*N)),u=Math.min(1,(p-m[1])*9),x=X((k+.5)/N),y=Y(C[k].c),many=M.filter(q=>q[0]==='s').length>1;ctx.fillStyle='rgba(74,222,128,'+(.28*(1-u)+.12)+')';ctx.beginPath();ctx.arc(x,y,9+16*(1-u),0,7);ctx.fill();ctx.fillStyle='#4ade80';ctx.beginPath();ctx.arc(x,y,5,0,7);ctx.fill();if(!many){ctx.globalAlpha=u;const s='Zentra acts here',w=ctx.measureText(s).width+20,bx=Math.min(R-w,x+16),by=Math.min(B-14,y+46);ctx.fillStyle='#0b2417';ctx.strokeStyle='#4ade80';ctx.beginPath();ctx.rect(bx,by-14,w,28);ctx.fill();ctx.stroke();ctx.fillStyle='#bbf7d0';ctx.fillText(s,bx+10,by+5);ctx.globalAlpha=1;}}
 }
-function pick(i,by){cur=i;C=make(i);$('sn').textContent=ST[i][0];$('sd').textContent=ST[i][1];[...$('pick').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));if(by){auto=false;}
- const s='Zentra, use '+ST[i][0];t0=performance.now();if(calm){$('ty').textContent=s;return draw(1);}cancelAnimationFrame(run);
- const f=t=>{if(!seen){t0+=t-(wait||t);wait=t;run=requestAnimationFrame(f);return;}wait=0;const a=t-t0;$('ty').textContent=s.slice(0,Math.floor(a/38));const p=Math.min(1,Math.max(0,(a-500)/3600)),e=p<1?1-Math.pow(1-p,1.5):1;draw(e);if(a<4200)run=requestAnimationFrame(f);else if(auto){if(a<8000)run=requestAnimationFrame(f);else pick((cur+1)%ST.length);}};run=requestAnimationFrame(f);}
+/* a drawing is complete at once and then costs nothing; only a click plays it, for less than a second, and a slow computer skips that */
+function play(d,end){let t0=0,last=0,bad=0;const f=t=>{if(!t0)t0=last=t;if(t-last>45)bad++;last=t;const q=bad>1?1:Math.min(1,(t-t0)/900);d(Math.max(.01,1-Math.pow(1-q,1.6)));if(q<1)run=requestAnimationFrame(f);else if(end)end();};return requestAnimationFrame(f);}
+function pick(i,by){cur=i;C=make(i);$('sn').textContent=ST[i][0];$('sd').textContent=ST[i][1];$('ty').textContent='Zentra, use '+ST[i][0];[...$('pick').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));cancelAnimationFrame(run);if(by&&!calm)run=play(draw);else draw(1);}
 if($('board')){ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=()=>pick(i,1);$('pick').append(b);});
-new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('board'));addEventListener('resize',()=>{if(calm||!auto)draw(1);});pick(0);}
+addEventListener('resize',()=>draw(1));pick(0);}
 
-/* light follows the mouse over cards; a line shows how far the page is read */
+/* a line shows how far the page is read */
 {const p=document.createElement('i');p.className='rd';p.setAttribute('aria-hidden','true');document.querySelector('header').append(p);let w=0;const f=()=>{w=0;const h=document.documentElement;p.style.transform='scaleX('+Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))+')';document.querySelector('header').classList.toggle('low',h.scrollTop>30);};addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(f);},{passive:true});f();}
-if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.pl>div,.sg article,.lim>div,.talk,.sum,.box,.b');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');},{passive:true});
-/* prices count up once */
-if(!calm)document.querySelectorAll('.pl b').forEach(b=>{const n=+b.textContent.slice(1);if(!n)return;new IntersectionObserver((L,o)=>{if(!L[0].isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/900);b.textContent='$'+Math.round(n*(1-(1-q)**3));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);},{threshold:.6}).observe(b);});
-/* things come in once, when they are reached */
-document.querySelectorAll('.talk').forEach(t=>[...t.children].forEach((p,i)=>p.style.setProperty('--i',i)));
-const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.lim>div,.pl>div,.st li,.sg article,.two>div:not(.talk),.end .w,.risk').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){const g=[...e.parentNode.children].indexOf(e);e.style.setProperty('--d',Math.min(g,5)*.08+'s');e.classList.add('rv');io.observe(e);}});
-document.querySelectorAll('.talk').forEach(e=>io.observe(e));
-/* a quick swipe never leaves an empty place: whatever is on the screen or above it is shown */
-{let w=0;const f=()=>{w=0;const L=[...document.querySelectorAll('.rv:not(.in)')].filter(e=>e.getBoundingClientRect().top<innerHeight*1.12);L.forEach(e=>{e.classList.add('in');io.unobserve(e);});};addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(f);},{passive:true});addEventListener('resize',f);}
 /* strategies page: each drawing runs once when it is seen, and again under the mouse */
 if($('sg')){[...$('sg').children].forEach((a,i)=>{const c=a.firstElementChild;
- const K=make(i);let on=0;const go=()=>{if(on)return;if(calm)return paint(c,i,K,1);on=1;const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/2600);paint(c,i,K,Math.max(.01,1-Math.pow(1-q,1.6)));q<1?requestAnimationFrame(f):on=0;};requestAnimationFrame(f);};
- new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect();}},{threshold:.35}).observe(c);a.onmouseenter=go;addEventListener('resize',()=>{if(!on)paint(c,i,K,1);});});}
+ const K=make(i);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){paint(c,i,K,1);o.disconnect();}},{rootMargin:'600px'}).observe(c);if(!calm)a.onmouseenter=()=>play(p=>paint(c,i,K,p));addEventListener('resize',()=>paint(c,i,K,1));});}
 
-/* the names of the markets move only while they are on the screen */
-document.querySelectorAll('.mq').forEach(m=>new IntersectionObserver(e=>m.classList.toggle('go',e[0].isIntersecting)).observe(m));
 /* the next page is fetched when the finger or mouse comes near its link: it opens at once */
 {const got=new Set([location.pathname]),near=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.target||got.has(a.pathname)||navigator.connection&&navigator.connection.saveData)return;got.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname+a.search;document.head.append(l);};document.addEventListener('pointerover',near,{passive:true});document.addEventListener('touchstart',near,{passive:true});}
