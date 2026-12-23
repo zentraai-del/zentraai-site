@@ -1,4 +1,5 @@
 const $=i=>document.getElementById(i),WA='https://wa.me/923189320247?text=';
+if(self!==top)document.documentElement.hidden=true;   // nobody may put this website into his own page
 document.documentElement.classList.add('js');
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener';});
 if($('f'))$('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);window.open(WA+encodeURIComponent('Hello Zentra, I am '+d.get('n')+'. '+d.get('q')),'_blank','noopener');};
