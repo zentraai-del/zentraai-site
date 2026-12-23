@@ -59,3 +59,8 @@ document.querySelectorAll('.talk').forEach(e=>io.observe(e));
 if($('sg')){[...$('sg').children].forEach((a,i)=>{const c=a.firstElementChild;
  const K=make(i);let on=0;const go=()=>{if(on)return;if(calm)return paint(c,i,K,1);on=1;const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/2600);paint(c,i,K,Math.max(.01,1-Math.pow(1-q,1.6)));q<1?requestAnimationFrame(f):on=0;};requestAnimationFrame(f);};
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect();}},{threshold:.35}).observe(c);a.onmouseenter=go;addEventListener('resize',()=>{if(!on)paint(c,i,K,1);});});}
+
+/* the names of the markets move only while they are on the screen */
+document.querySelectorAll('.mq').forEach(m=>new IntersectionObserver(e=>m.classList.toggle('go',e[0].isIntersecting)).observe(m));
+/* the next page is fetched when the finger or mouse comes near its link: it opens at once */
+{const got=new Set([location.pathname]),near=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.target||got.has(a.pathname)||navigator.connection&&navigator.connection.saveData)return;got.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname+a.search;document.head.append(l);};document.addEventListener('pointerover',near,{passive:true});document.addEventListener('touchstart',near,{passive:true});}

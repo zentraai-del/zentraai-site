@@ -122,3 +122,20 @@ ol.pr{grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 34px;max-width:760
 @media(max-width:900px){.pl .on:after{border-radius:0}.hero .act .b:first-child{animation:none}}
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important}.js .rv,.js .talk p{opacity:1;transform:none}}
 @media(max-width:620px){.ch.t{grid-template-columns:1fr}}@media(max-width:370px){.vc{aspect-ratio:auto;min-height:200px;gap:12px;padding:16px 18px}.vf b{font-size:.93rem}}
+
+/* nothing on the page moves for ever: a page that repaints all the time feels slow on small computers */
+header{background:rgba(7,6,15,.97);backdrop-filter:none}
+.hero:before,.hero:after{animation:none;will-change:auto}
+.hero .act .b:first-child{animation-iteration-count:1}
+.cw:after{animation-iteration-count:2}
+.pl .on:after{animation:none;--a:210deg}
+.mq{mask:none;position:relative}.mq:before,.mq:after{content:"";position:absolute;inset:0 auto 0 0;width:12%;background:linear-gradient(90deg,#0b0918,transparent);z-index:1}.mq:after{inset:0 0 0 auto;transform:scaleX(-1)}
+.mq div{animation-play-state:paused;will-change:transform}.mq.go div{animation-play-state:running}
+section.safe,section.end,footer{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@view-transition{navigation:auto}::view-transition-group(root){animation-duration:.12s}
+.ck{position:fixed;left:16px;right:16px;bottom:16px;z-index:30;max-width:560px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#120f24}.ck p{flex:1 1 240px;margin:0;font-size:14px}.ck .b{padding:9px 18px}
+.lk{background:none;border:0;padding:0;color:var(--cy);font:inherit;text-decoration:underline;cursor:pointer;text-align:left}
+/* everything is there from the first moment: no text or card waits for an effect */
+.wd,.hero .lead,.hero .act,.hero .ask,.head .lead,.board,.box,.pay{animation:none!important}
+.js .rv,.js .rv.in{opacity:1;transform:none;transition-property:border-color,background,box-shadow}
+.js .talk p{opacity:1;transform:none}
