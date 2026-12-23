@@ -52,7 +52,9 @@ document.querySelectorAll('.talk').forEach(t=>[...t.children].forEach((p,i)=>p.s
 const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.lim>div,.pl>div,.st li,.sg article,.two>div:not(.talk),.end .w,.risk').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){const g=[...e.parentNode.children].indexOf(e);e.style.setProperty('--d',Math.min(g,5)*.08+'s');e.classList.add('rv');io.observe(e);}});
 document.querySelectorAll('.talk').forEach(e=>io.observe(e));
+/* a quick swipe never leaves an empty place: whatever is on the screen or above it is shown */
+{let w=0;const f=()=>{w=0;const L=[...document.querySelectorAll('.rv:not(.in)')].filter(e=>e.getBoundingClientRect().top<innerHeight*1.12);L.forEach(e=>{e.classList.add('in');io.unobserve(e);});};addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(f);},{passive:true});addEventListener('resize',f);}
 /* strategies page: each drawing runs once when it is seen, and again under the mouse */
-if($('sg')){ST.forEach((s,i)=>{const a=document.createElement('article'),c=document.createElement('canvas'),h=document.createElement('h3'),p=document.createElement('p');c.setAttribute('role','img');c.setAttribute('aria-label','Drawing of '+s[0]);h.textContent=s[0];p.textContent=s[1];a.append(c,h,p);$('sg').append(a);
+if($('sg')){[...$('sg').children].forEach((a,i)=>{const c=a.firstElementChild;
  const K=make(i);let on=0;const go=()=>{if(on)return;if(calm)return paint(c,i,K,1);on=1;const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/2600);paint(c,i,K,Math.max(.01,1-Math.pow(1-q,1.6)));q<1?requestAnimationFrame(f):on=0;};requestAnimationFrame(f);};
  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect();}},{threshold:.35}).observe(c);a.onmouseenter=go;addEventListener('resize',()=>{if(!on)paint(c,i,K,1);});});}
