@@ -1,6 +1,6 @@
 /* visits are counted with Google Analytics and the Meta Pixel. Never on the order page, never names, emails, numbers or payment details.
    They load only after the page itself is ready, so they cannot slow it down. */
-(()=>{const GA='G-DJWW08CSBV',PX='',D=document,L=location,KEY='zentra_stats';let st='';try{st=localStorage.getItem(KEY)||'';}catch(e){}
+(()=>{const GA='G-DJWW08CSBV',PX='1164366839723318',D=document,L=location,KEY='zentra_stats';let st='';try{st=localStorage.getItem(KEY)||'';}catch(e){}
 const save=v=>{try{localStorage.setItem(KEY,v);}catch(e){}};
 const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){return'';}})(),ask=/^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)|Asia\/Nicosia|Asia\/Famagusta)/.test(tz)||!tz;
 const buy=L.pathname.includes('buy');let on=0;const wait=[];
@@ -21,6 +21,6 @@ const calmly=f=>{const r=()=>window.requestIdleCallback?requestIdleCallback(f,{t
 D.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me/"],a[href^="mailto:"]');if(a)zstat('talk');});
 const no=st==='no'||navigator.globalPrivacyControl===true;
 if(!no&&(st==='yes'||!ask))calmly(go);
-else if(!no){const b=D.createElement('div');b.className='ck';b.setAttribute('role','region');b.setAttribute('aria-label','Visit statistics');b.innerHTML='<p>May we count this visit with Google Analytics? <a href="terms.html#privacy">Privacy</a></p><button class="b g" data-v="no">No</button><button class="b" data-v="yes">Yes</button>';b.onclick=e=>{const v=e.target.dataset.v;if(!v)return;save(v);b.remove();if(v==='yes')go();};calmly(()=>D.body.append(b));}
+else if(!no){const b=D.createElement('div');b.className='ck';b.setAttribute('role','region');b.setAttribute('aria-label','Visit statistics');b.innerHTML='<p>May we count this visit with Google Analytics and the Meta Pixel? <a href="terms.html#privacy">Privacy</a></p><button class="b g" data-v="no">No</button><button class="b" data-v="yes">Yes</button>';b.onclick=e=>{const v=e.target.dataset.v;if(!v)return;save(v);b.remove();if(v==='yes')go();};calmly(()=>D.body.append(b));}
 const o=D.getElementById('stoff');if(o){const t=()=>{let s='';try{s=localStorage.getItem(KEY)||'';}catch(e){}const off=s==='no'||navigator.globalPrivacyControl===true||(ask&&s!=='yes');o.textContent=off?'Statistics are off in this browser. Turn them on':'Turn statistics off in this browser';o.onclick=()=>{save(off?'yes':'no');['_fbp','_fbc','_ga','_ga_'+GA.slice(2)].forEach(n=>['','; domain=.zentraai.site'].forEach(d=>D.cookie=n+'=; Max-Age=0; path=/'+d));L.reload();};};t();}
 })();
