@@ -42,10 +42,15 @@ function pick(i,by){cur=i;C=make(i);$('sn').textContent=ST[i][0];$('sd').textCon
 if($('board')){ST.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.textContent=s[0];b.onclick=()=>pick(i,1);$('pick').append(b);});
 new IntersectionObserver(e=>seen=e[0].isIntersecting).observe($('board'));addEventListener('resize',()=>{if(calm||!auto)draw(1);});pick(0);}
 
+/* light follows the mouse over cards; a line shows how far the page is read */
+{const p=document.createElement('i');p.className='rd';p.setAttribute('aria-hidden','true');document.querySelector('header').append(p);let w=0;const f=()=>{w=0;const h=document.documentElement;p.style.transform='scaleX('+Math.min(1,h.scrollTop/Math.max(1,h.scrollHeight-innerHeight))+')';document.querySelector('header').classList.toggle('low',h.scrollTop>30);};addEventListener('scroll',()=>{if(!w)w=requestAnimationFrame(f);},{passive:true});f();}
+if(matchMedia('(hover:hover)').matches)document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.pl>div,.sg article,.lim>div,.talk,.sum,.box,.b');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px');},{passive:true});
+/* prices count up once */
+if(!calm)document.querySelectorAll('.pl b').forEach(b=>{const n=+b.textContent.slice(1);if(!n)return;new IntersectionObserver((L,o)=>{if(!L[0].isIntersecting)return;o.disconnect();const t0=performance.now(),f=t=>{const q=Math.min(1,(t-t0)/900);b.textContent='$'+Math.round(n*(1-(1-q)**3));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);},{threshold:.6}).observe(b);});
 /* things come in once, when they are reached */
 document.querySelectorAll('.talk').forEach(t=>[...t.children].forEach((p,i)=>p.style.setProperty('--i',i)));
 const io=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
-document.querySelectorAll('.lim>div,.pl,.st li,.sg article,.two>div:not(.talk),.end .w,.risk').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rv');io.observe(e);}});
+document.querySelectorAll('.lim>div,.pl>div,.st li,.sg article,.two>div:not(.talk),.end .w,.risk').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){const g=[...e.parentNode.children].indexOf(e);e.style.setProperty('--d',Math.min(g,5)*.08+'s');e.classList.add('rv');io.observe(e);}});
 document.querySelectorAll('.talk').forEach(e=>io.observe(e));
 /* strategies page: each drawing runs once when it is seen, and again under the mouse */
 if($('sg')){ST.forEach((s,i)=>{const a=document.createElement('article'),c=document.createElement('canvas'),h=document.createElement('h3'),p=document.createElement('p');c.setAttribute('role','img');c.setAttribute('aria-label','Drawing of '+s[0]);h.textContent=s[0];p.textContent=s[1];a.append(c,h,p);$('sg').append(a);
