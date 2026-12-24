@@ -6,7 +6,7 @@ Not to be confused with other products that use the word Zentra (for example an 
 
 Facts:
 - Website: https://zentraai.site
-- Price: Zentra Start $30 for 1 month, Zentra Pro $160 for 6 months, Zentra Elite $300 for 1 year. Every plan has every feature. Nothing renews by itself.
+- Launch price until 31 January 2027: Zentra Start $39 for 1 month, Zentra Pro $199 for 6 months, Zentra Elite $349 for 1 year. Regular price from 1 February 2027: $49, $249 and $439. Every plan has every feature. Nothing renews by itself.
 - Needs: Windows 10 or 11, MetaTrader 5, an internet connection that stays on.
 - Strategies: London Breakout, Order Block, Liquidity Sweep, Heat Map, Magic Levels, EMA Trend, Candle Range Theory (CRT), RSI and MACD divergence, Scalper, Strong Scalping, Multi Grid, High Frequency.
 - Includes a strategy tester on past prices, a news pause, daily loss limits, and a second program that watches for trades without a stop loss.

@@ -2,6 +2,9 @@ const $=i=>document.getElementById(i),WA='https://wa.me/923189320247?text=';
 if(self!==top)document.documentElement.hidden=true;   // nobody may put this website into his own page
 if(location.pathname==='/index.html')history.replaceState(null,'','/'+location.search+location.hash);   // the clean address
 document.documentElement.classList.add('js');
+/* launch prices end on 1 February 2027, 00:00 in Pakistan: then the regular prices are shown by themselves */
+const LAUNCH=Date.now()<18014220e5;
+if(!LAUNCH){document.querySelectorAll('.lo').forEach(e=>e.remove());document.querySelectorAll('[data-f]').forEach(e=>e.textContent=e.dataset.f);}
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=WA+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener';});
 if($('f'))$('f').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);window.open(WA+encodeURIComponent('Hello Zentra, I am '+d.get('n')+'. '+d.get('q')),'_blank','noopener');};
 $('mb').onclick=()=>{const o=$('menu').classList.toggle('open');$('mb').setAttribute('aria-expanded',o);};
@@ -58,19 +61,47 @@ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.c
 if($('hc')){const c=$('hc'),K=make(1);if(calm)paint(c,1,K,1);else{let a=0,l=0,bad=0;const f=x=>{if(!a)a=l=x;if(x-l>60)bad++;l=x;const q=bad>3?1:Math.min(1,(x-a)/2400);paint(c,1,K,Math.max(.01,1-Math.pow(1-q,1.5)));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);}addEventListener('resize',()=>paint(c,1,K,1));}
 
 /* slim slider on top: a new line every 4 seconds, not under the mouse, and never after it was stopped */
-if($('ab')){const B=$('ab'),L=[...B.querySelectorAll('.al a')];let n=0,t=0,own=calm,over=false;
+if($('ab')){const B=$('ab'),L=[...B.querySelectorAll('.al a')];let n=0,t=0,own=calm,over=false;L[0].classList.add('on');
  const plan=()=>{clearTimeout(t);if(!own&&!over&&!document.hidden)t=setTimeout(()=>go(1),4000);},go=k=>{L[n].classList.remove('on');n=(n+k+L.length)%L.length;L[n].classList.add('on');plan();},mark=()=>{$('as').setAttribute('aria-label',own?'Move the lines again':'Stop the moving lines');$('as').querySelector('path').setAttribute('d',own?'M8 5l11 7-11 7z':'M9 6v12M15 6v12');};
  $('ap').onclick=()=>go(-1);$('an').onclick=()=>go(1);$('as').onclick=()=>{own=!own;mark();plan();};B.onmouseenter=()=>{over=true;plan();};B.onmouseleave=()=>{over=false;plan();};B.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){over=true;plan();}});B.addEventListener('focusout',()=>{over=false;plan();});document.addEventListener('visibilitychange',plan);mark();plan();}
 
 /* message under the Get Zentra button: at once, and gone for this visit after the cross */
 if(!/\/(buy|order|terms|404)/.test(location.pathname)){let no=0;try{no=sessionStorage.getItem('zentra_nudge');}catch(e){}
- if(!no)setTimeout(()=>{const d=document.createElement('div'),a=document.createElement('a'),s=document.createElement('span'),x=document.createElement('button');d.className='nd';d.setAttribute('role','note');a.href='buy.html';a.textContent='Go after bigger moves in the market';s.textContent='Get Zentra, click here';a.append(s);x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Close this message');const off=()=>{try{sessionStorage.setItem('zentra_nudge','1');}catch(e){}};const R=document.documentElement;x.onclick=()=>{off();d.remove();R.classList.remove('ndg');};a.onclick=off;d.append(a,x);document.querySelector('header').append(d);R.classList.add('ndg');const fs=document.querySelector('main section');if(fs&&'IntersectionObserver'in window)new IntersectionObserver(e=>d.classList.toggle('away',!e[0].isIntersecting)).observe(fs);},300);}
+ if(!no)setTimeout(()=>{const d=document.createElement('div'),a=document.createElement('a'),s=document.createElement('span'),x=document.createElement('button');d.className='nd';d.setAttribute('role','note');a.href='buy.html';a.textContent=LAUNCH?'Launch offer: 20% off every plan':'Trade with rules, not with moods';s.textContent=LAUNCH?'Get Zentra from $39, until 31 January':'Get Zentra, click here';a.append(s);x.type='button';x.textContent='\u00d7';x.setAttribute('aria-label','Close this message');const off=()=>{try{sessionStorage.setItem('zentra_nudge','1');}catch(e){}};const R=document.documentElement;x.onclick=()=>{off();d.remove();R.classList.remove('ndg');};a.onclick=off;d.append(a,x);document.querySelector('header').append(d);R.classList.add('ndg');const fs=document.querySelector('main section');if(fs&&'IntersectionObserver'in window)new IntersectionObserver(e=>d.classList.toggle('away',!e[0].isIntersecting)).observe(fs);},300);}
 
 /* parts below come in softly when they are reached. Everything is readable without it; a slow computer skips it */
-if(!calm&&(navigator.hardwareConcurrency||4)>2&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);if(e.boundingClientRect.top<innerHeight*.5)return;const i=[...e.target.parentNode.children].indexOf(e.target)%4;e.target.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:550,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}));
+if(!calm&&(navigator.hardwareConcurrency||4)>2&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);if(e.boundingClientRect.top<innerHeight*.5)return;const i=[...e.target.parentNode.children].indexOf(e.target)%4;e.target.animate([{transform:'translateY(26px)'},{transform:'none'}],{duration:550,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}));
  document.querySelectorAll('main section:not(.sl):not(.head) h2,.pb article,.az article,.ft>div,.gc a,.cm>div,.s4 li,.pl>div,.lim>div').forEach(e=>o.observe(e));
  const c=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;c.unobserve(e.target);const m=+e.target.dataset.n;if(m<2)return;let a=0;const f=x=>{if(!a)a=x;const q=Math.min(1,(x-a)/900);e.target.textContent=Math.round(m*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);}));document.querySelectorAll('[data-n]').forEach(e=>c.observe(e));}
 
 /* the big panel and the step cards draw themselves once when they are reached; the lesson row moves with its arrows */
 if(!calm&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.classList.add('seen');}}),{threshold:.18});document.querySelectorAll('.pv,.hw article,.tv').forEach(e=>{e.classList.add('an');o.observe(e);});}
 if($('vt')){const v=$('vt'),m=k=>v.scrollBy({left:k*336*(innerWidth>1000?2:1),behavior:calm?'auto':'smooth'}),f=()=>{$('vl').disabled=v.scrollLeft<8;$('vr').disabled=v.scrollLeft>v.scrollWidth-v.clientWidth-8;};$('vl').onclick=()=>m(-1);$('vr').onclick=()=>m(1);v.addEventListener('scroll',f,{passive:true});f();}
+
+/* one offer before a visitor leaves: once in a visit, easy to close, never while he writes */
+if(LAUNCH&&!/\/(buy|order|terms|404)/.test(location.pathname)&&window.HTMLDialogElement){const K='zentra_offer',T0=Date.now();let seen=0;try{seen=sessionStorage.getItem(K);}catch(e){}
+ const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e;};
+ const show=()=>{const f=document.activeElement;if(seen||Date.now()-T0<6000||document.querySelector('dialog[open],iframe.ytf')||f&&/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName))return;seen=1;try{sessionStorage.setItem(K,'1');}catch(e){}
+  const d=mk('dialog','ox'),h=mk('h2','','Before you go: 20% off'),x=mk('button','oxx','\u00d7'),g=mk('div','oxg'),z=mk('button','oxn','Not now');h.id='oxh';d.setAttribute('aria-labelledby','oxh');x.type=z.type='button';x.setAttribute('aria-label','Close');
+  [['1 month',49,39],['6 months',249,199],['1 year',439,349]].forEach((p,i)=>{const a=mk('a',i===1?'on':'');a.href='buy.html?plan='+i;const l=mk('span','oxl',p[0]),r=mk('span','oxr');r.append(mk('s','','$'+p[1]),mk('b','','$'+p[2]),mk('em','','20% off'));a.append(l,r);g.append(a);});
+  d.append(x,h,mk('p','','Launch prices for every plan, with every feature. From 1 February 2027 the regular prices apply.'),g,mk('p','oxs','Nothing renews by itself.'),z);x.onclick=z.onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close();};d.onclose=()=>d.remove();document.body.append(d);d.showModal();};
+ if(!seen){if(matchMedia('(hover:hover)').matches)document.addEventListener('mouseout',e=>{if(!e.relatedTarget&&e.clientY<=0)show();});
+  else{let y=scrollY,t=Date.now(),deep=0;addEventListener('scroll',()=>{const n=Date.now();deep=Math.max(deep,scrollY);if(n-t>=150){if(deep>innerHeight*2&&(y-scrollY)/(n-t)>2.2)show();y=scrollY;t=n;}},{passive:true});}
+  let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>8000)setTimeout(show,500);});}}
+
+/* the circle of icons and the market line move only while they are on the screen, and only by the graphics part of the browser */
+if(!calm&&(navigator.hardwareConcurrency||4)>2&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)));document.querySelectorAll('.orb,.mq').forEach(e=>o.observe(e));}
+
+/* the wheel: turns by itself while it is on the screen, stops for good as soon as the visitor takes over */
+if($('whl')){const W=$('whl'),Q=s=>[...W.querySelectorAll(s)],T=Q('.wsl'),P=Q('.wpc'),N=Q('.wnd');let n=0,turn=0,own=calm,over=false,vis=false,A=null;
+ const run=()=>{if(!A)return;own||over||!vis?A.pause():A.play();},bar=()=>{if(A)A.cancel();A=null;if(own)return;A=$('wbi').animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:6500,fill:'both'});A.onfinish=()=>go(n+1);run();},
+ go=k=>{k=(k+6)%6;let d=(k-n+6)%6;if(d>3)d-=6;turn+=d;n=k;W.style.setProperty('--t',turn);[T,P,N].forEach(L=>L.forEach((e,i)=>e.classList.toggle('on',i===k)));N.forEach((e,i)=>i===k?e.setAttribute('aria-current','step'):e.removeAttribute('aria-current'));bar();},
+ mark=()=>{$('wa').setAttribute('aria-label',own?'Play the slides':'Stop the slides');$('wa').querySelector('path').setAttribute('d',own?'M8 5l11 7-11 7z':'M9 6v12M15 6v12');$('wss').setAttribute('aria-live',own?'polite':'off');},me=k=>{own=true;mark();go(k);};
+ N.forEach((e,i)=>e.onclick=()=>me(i));$('wp').onclick=()=>me(n-1);$('wn').onclick=()=>me(n+1);$('wa').onclick=()=>{own=!own;mark();bar();};
+ W.onmouseenter=()=>{over=matchMedia('(hover:hover)').matches;run();};W.onmouseleave=()=>{over=false;run();};
+ let x=0,y=0;W.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY;},{passive:true});W.addEventListener('touchend',e=>{const c=e.changedTouches[0],a=c.clientX-x;if(Math.abs(a)>50&&Math.abs(a)>2*Math.abs(c.clientY-y))me(n+(a<0?1:-1));},{passive:true});
+ if('IntersectionObserver'in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting;W.classList.toggle('go',vis&&!calm);run();},{threshold:.25}).observe(W);
+ mark();go(0);}
+
+/* the next page is fetched as soon as the mouse or finger is on its link, so it opens at once */
+{const had=new Set([location.pathname]),pre=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||had.has(a.pathname)||navigator.connection&&navigator.connection.saveData)return;had.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname+a.search;document.head.append(l);};document.addEventListener('mouseover',pre,{passive:true});document.addEventListener('touchstart',pre,{passive:true});}
