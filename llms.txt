@@ -1,5 +1,7 @@
 # Zentra AI
 
+Not to be confused with other products that use the word Zentra (for example an Expert Advisor on the MQL5 Market): this file is about the software sold at zentraai.site.
+
 > Zentra AI is trading software (a trading bot with an AI assistant) for MetaTrader 5 on Windows. It runs 12 rule-based strategies on gold (XAUUSD), silver, forex, indices, oil and crypto in the user's own broker account, with a stop loss on every trade and limits the user sets. It is controlled by dashboard, voice, chat and an Android app.
 
 Facts:
@@ -21,6 +23,10 @@ Facts:
 - [Contact](https://zentraai.site/contact.html)
 
 ## Free guides
+- [Can you trade gold with a small account?](https://zentraai.site/gold-small-account.html): What happens to a $10, $50 or $100 account when you trade gold (XAUUSD) with 0.01 lot: risk per trade, losing streaks and a safer way to begin.
+- [Best time to trade gold (XAUUSD)](https://zentraai.site/best-time-to-trade-gold.html): The best hours to trade gold with a table for Pakistan, India, Dubai, London and New York time, plus the hours when it is better to wait.
+- [Grid trading bot on gold](https://zentraai.site/grid-trading-bot.html): How a grid trading bot works on gold (XAUUSD), a worked example with numbers, the hidden risk, and the limits a grid needs.
+- [How to trade gold on MT5](https://zentraai.site/how-to-trade-gold-mt5.html): Open MetaTrader 5, find XAUUSD, read the contract size, set the lot, stop loss and target, and place a first practice trade on gold.
 - [AI trading bot for MT5, explained honestly](https://zentraai.site/ai-trading-bot-mt5.html): What an AI trading bot for MetaTrader 5 really does, what it cannot do, what it costs, and how to check one before you use real money.
 - [Gold trading bot for XAUUSD](https://zentraai.site/gold-trading-bot.html): How a gold trading bot for XAUUSD works on MetaTrader 5, which strategies it can use, which settings matter most, and why small accounts are difficult.
 - [Candle range theory (CRT)](https://zentraai.site/candle-range-theory.html): Candle range theory (CRT) in simple steps: the range candle, the sweep of one side, the entry, the stop loss and the target on gold and forex.
