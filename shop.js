@@ -96,4 +96,9 @@ if($('ob')){const k=location.hash.slice(1)||kept(),B=$('ob');let was=-1,wait=200
    if(j&&j.ok){me={k:j.k,n:n.value,c:c.value};try{localStorage.setItem('zentra_chat',JSON.stringify(me));}catch(x){}t.value='';open();show(j.msgs);look();}else if(j)E.textContent=j.msg;else shut();};}
  function flip(o){if(o&&!made)make();D.hidden=!o;B.setAttribute('aria-expanded',o);document.body.classList.toggle('chat',o);if(o){(n.value&&c.value?t:n).focus();look();}else{clearTimeout(timer);B.focus();}}
  B.onclick=()=>flip(D.hidden);addEventListener('keydown',e=>{if(e.key==='Escape'&&!D.hidden)flip(false);});document.querySelectorAll('[data-chat]').forEach(a=>a.onclick=()=>flip(true));}
+/* a review goes to the Admin Panel (Support). It is shown on the site only after the order was found */
+if($('rvf')){const F=$('rvf'),M=$('rvm'),B=F.querySelector('.b');F.onsubmit=async e=>{e.preventDefault();const g=k=>F.elements[k],s=F.querySelector('[name=s]:checked');M.className='bad';M.textContent='';
+ if(!s){M.textContent='Choose your stars.';return F.querySelector('[name=s]').focus();}for(const [k,t] of [['n','Write a name to show.'],['c','Write the email or WhatsApp number of your order.'],['t','Write a few words.']])if(!g(k).value.trim()){M.textContent=t;return g(k).focus();}
+ B.disabled=true;B.textContent='Sending';const x='REVIEW '+s.value+'/5: '+g('t').value.trim(),j=await call('/w/msg',{n:g('n').value,c:g('c').value,t:x,k:''});B.disabled=false;B.textContent='Send review';
+ if(j&&j.ok){F.reset();M.className='ok';M.textContent='Thank you. We look for your order and then show your review here.';}else if(j)M.textContent=j.msg;else{M.textContent='We cannot receive it right now. ';M.append(wa(x,'Send it on WhatsApp'));}};}
 })();
