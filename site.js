@@ -112,3 +112,6 @@ if(LAUNCH&&document.querySelector('.al .lo')){const d=Math.ceil((18014220e5-Date
 
 /* plans page: one product, the time is chosen */
 if($('bxp')){const X=$('bxp'),q=s=>X.querySelector(s),L=[...X.querySelectorAll('.seg button')];L.forEach(b=>b.onclick=()=>{L.forEach(e=>e.setAttribute('aria-pressed',e===b));const f=+b.dataset.f0,p=LAUNCH?+b.dataset.p:f,m=+b.dataset.m,t=b.querySelector('b').textContent;q('.bxa b').textContent='$'+p;q('.bxa span').textContent='for '+t+(m>1?', $'+(p/m).toFixed(2)+' a month':'');if(LAUNCH){q('.bxs s').textContent='$'+f;q('.bxv').textContent='You save $'+(f-p);}const a=q('.bxr>.b');a.href='buy.html?plan='+b.dataset.i;a.textContent='Buy '+b.querySelector('span').textContent;if(!calm)q('.bxa b').animate([{transform:'scale(.86)'},{transform:'none'}],{duration:260,easing:'cubic-bezier(.2,1.4,.4,1)'});});}
+
+/* the Get Zentra button on top draws the eye: light runs around it, small stars blink. Not on the buy and order page; the stop button of the top line stops it too */
+{const g=document.querySelector('.gz');if(g&&!calm&&!/\/(buy|order)/.test(location.pathname)){g.classList.add('go');document.addEventListener('visibilitychange',()=>g.classList.toggle('go',!document.hidden));if($('as'))$('as').addEventListener('click',()=>g.classList.toggle('still',$('as').getAttribute('aria-label')[0]==='M'));}}
