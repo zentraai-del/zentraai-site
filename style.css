@@ -140,3 +140,5 @@ section.safe,section.end,footer{content-visibility:auto;contain-intrinsic-size:a
 .js .talk p{opacity:1;transform:none}.ask i,.hero .act .b:first-child,.cw:after{animation:none}
 /* wide soft shadows are the slowest thing to draw without a graphics chip */
 .ask{box-shadow:0 0 0 4px rgba(167,139,250,.12)}.pl .on,.cw,.vc{box-shadow:none}
+
+.gd table{width:100%;border-collapse:collapse;margin:18px 0}.gd th,.gd td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.gd th{font-weight:600}.gd ul,.gd ol{padding-left:22px;margin:14px 0}.gd li{margin:8px 0;line-height:1.65}.gd .risk{margin-top:34px}
