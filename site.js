@@ -54,16 +54,13 @@ if($('sg')){[...$('sg').children].forEach((a,i)=>{const c=a.firstElementChild;
 /* a lesson: the YouTube player is loaded only on a click */
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.yt");if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();var f=document.createElement("iframe");f.className="ytf";f.title=a.querySelector("b").textContent;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";f.src="https://www.youtube-nocookie.com/embed/"+a.dataset.v+"?autoplay=1&rel=0";a.replaceWith(f);f.focus();});
 
-/* slider: moves by itself every 7 seconds, only while it is seen; stops for good when somebody uses it */
-if($('sl')){const S=$('sl'),L=[...S.querySelectorAll('.sd')],D=[...$('sdots').children],hc=$('hc'),K=make(1);let n=0,t=0,own=calm,see=true,over=false,hr=0;
- const chart=()=>{cancelAnimationFrame(hr);if(calm)return paint(hc,1,K,1);let a=0,l=0,bad=0;const f=x=>{if(!a)a=l=x;if(x-l>60)bad++;l=x;const q=bad>3?1:Math.min(1,(x-a)/2400);paint(hc,1,K,Math.max(.01,1-Math.pow(1-q,1.5)));if(q<1)hr=requestAnimationFrame(f);};hr=requestAnimationFrame(f);};
- const plan=()=>{clearTimeout(t);const r=!own&&see&&!over&&!document.hidden;S.classList.toggle('run',r);if(r)t=setTimeout(()=>go(n+1),7000);};
- const go=(k,by)=>{if(by)own=true;S.classList.add('go');n=(k+L.length)%L.length;L.forEach((e,i)=>e.classList.toggle('on',i===n));D.forEach((e,i)=>i===n?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current'));if(n===0)chart();S.classList.remove('run');void S.offsetWidth;mark();plan();};
- const mark=()=>{$('sx0').setAttribute('aria-label',own?'Play the slides':'Pause the slides');$('sx0').querySelector('path').setAttribute('d',own?'M8 5l11 7-11 7z':'M9 6v12M15 6v12');};
- D.forEach((e,i)=>e.onclick=()=>go(i,1));$('sp0').onclick=()=>go(n-1,1);$('sn0').onclick=()=>go(n+1,1);$('sx0').onclick=()=>{own=!own;mark();plan();};
- S.onmouseenter=()=>{over=true;plan();};S.onmouseleave=()=>{over=false;plan();};S.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){over=true;plan();}});S.addEventListener('focusout',()=>{over=false;plan();});
- let x0=0,y0=0;S.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});S.addEventListener('touchend',e=>{const x=e.changedTouches[0].clientX-x0,y=e.changedTouches[0].clientY-y0;if(Math.abs(x)>50&&Math.abs(x)>2*Math.abs(y))go(n+(x<0?1:-1),1);},{passive:true});
- new IntersectionObserver(e=>{see=e[0].isIntersecting;plan();}).observe(S);document.addEventListener('visibilitychange',plan);addEventListener('resize',()=>paint(hc,1,K,1));mark();chart();plan();}
+/* the first chart is drawn once; a slow computer gets the finished picture at once */
+if($('hc')){const c=$('hc'),K=make(1);if(calm)paint(c,1,K,1);else{let a=0,l=0,bad=0;const f=x=>{if(!a)a=l=x;if(x-l>60)bad++;l=x;const q=bad>3?1:Math.min(1,(x-a)/2400);paint(c,1,K,Math.max(.01,1-Math.pow(1-q,1.5)));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);}addEventListener('resize',()=>paint(c,1,K,1));}
+
+/* slim slider on top: a new line every 4 seconds, not under the mouse, and never after it was stopped */
+if($('ab')){const B=$('ab'),L=[...B.querySelectorAll('.al a')];let n=0,t=0,own=calm,over=false;
+ const plan=()=>{clearTimeout(t);if(!own&&!over&&!document.hidden)t=setTimeout(()=>go(1),4000);},go=k=>{L[n].classList.remove('on');n=(n+k+L.length)%L.length;L[n].classList.add('on');plan();},mark=()=>{$('as').setAttribute('aria-label',own?'Move the lines again':'Stop the moving lines');$('as').querySelector('path').setAttribute('d',own?'M8 5l11 7-11 7z':'M9 6v12M15 6v12');};
+ $('ap').onclick=()=>go(-1);$('an').onclick=()=>go(1);$('as').onclick=()=>{own=!own;mark();plan();};B.onmouseenter=()=>{over=true;plan();};B.onmouseleave=()=>{over=false;plan();};B.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){over=true;plan();}});B.addEventListener('focusout',()=>{over=false;plan();});document.addEventListener('visibilitychange',plan);mark();plan();}
 
 /* message under the Get Zentra button: at once, and gone for this visit after the cross */
 if(!/\/(buy|order|terms|404)/.test(location.pathname)){let no=0;try{no=sessionStorage.getItem('zentra_nudge');}catch(e){}
@@ -71,9 +68,9 @@ if(!/\/(buy|order|terms|404)/.test(location.pathname)){let no=0;try{no=sessionSt
 
 /* parts below come in softly when they are reached. Everything is readable without it; a slow computer skips it */
 if(!calm&&(navigator.hardwareConcurrency||4)>2&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);if(e.boundingClientRect.top<innerHeight*.5)return;const i=[...e.target.parentNode.children].indexOf(e.target)%4;e.target.animate([{opacity:0,transform:'translateY(26px)'},{opacity:1,transform:'none'}],{duration:550,delay:i*70,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});}));
- document.querySelectorAll('main section:not(.sl):not(.head) h2,.pb article,.bt article,.gc a,.cm>div,.s4 li,.pl>div,.lim>div').forEach(e=>o.observe(e));
+ document.querySelectorAll('main section:not(.sl):not(.head) h2,.pb article,.az article,.ft>div,.gc a,.cm>div,.s4 li,.pl>div,.lim>div').forEach(e=>o.observe(e));
  const c=new IntersectionObserver(E=>E.forEach(e=>{if(!e.isIntersecting)return;c.unobserve(e.target);const m=+e.target.dataset.n;if(m<2)return;let a=0;const f=x=>{if(!a)a=x;const q=Math.min(1,(x-a)/900);e.target.textContent=Math.round(m*(1-Math.pow(1-q,3)));if(q<1)requestAnimationFrame(f);};requestAnimationFrame(f);}));document.querySelectorAll('[data-n]').forEach(e=>c.observe(e));}
 
 /* the big panel and the step cards draw themselves once when they are reached; the lesson row moves with its arrows */
-if(!calm&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.classList.add('seen');}}),{threshold:.18});document.querySelectorAll('.pv,.hw article').forEach(e=>{e.classList.add('an');o.observe(e);});}
+if(!calm&&'IntersectionObserver'in window){const o=new IntersectionObserver(E=>E.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.classList.add('seen');}}),{threshold:.18});document.querySelectorAll('.pv,.hw article,.tv').forEach(e=>{e.classList.add('an');o.observe(e);});}
 if($('vt')){const v=$('vt'),m=k=>v.scrollBy({left:k*336*(innerWidth>1000?2:1),behavior:calm?'auto':'smooth'}),f=()=>{$('vl').disabled=v.scrollLeft<8;$('vr').disabled=v.scrollLeft>v.scrollWidth-v.clientWidth-8;};$('vl').onclick=()=>m(-1);$('vr').onclick=()=>m(1);v.addEventListener('scroll',f,{passive:true});f();}
