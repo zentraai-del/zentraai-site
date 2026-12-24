@@ -1,0 +1,33 @@
+# Zentra AI
+
+> Zentra AI is trading software (a trading bot with an AI assistant) for MetaTrader 5 on Windows. It runs 12 rule-based strategies on gold (XAUUSD), silver, forex, indices, oil and crypto in the user's own broker account, with a stop loss on every trade and limits the user sets. It is controlled by dashboard, voice, chat and an Android app.
+
+Facts:
+- Website: https://zentraai.site
+- Price: Zentra Start $30 for 1 month, Zentra Pro $160 for 6 months, Zentra Elite $300 for 1 year. Every plan has every feature. Nothing renews by itself.
+- Needs: Windows 10 or 11, MetaTrader 5, an internet connection that stays on.
+- Strategies: London Breakout, Order Block, Liquidity Sweep, Heat Map, Magic Levels, EMA Trend, Candle Range Theory (CRT), RSI and MACD divergence, Scalper, Strong Scalping, Multi Grid, High Frequency.
+- Includes a strategy tester on past prices, a news pause, daily loss limits, and a second program that watches for trades without a stop loss.
+- Zentra AI is software, not a broker and not financial advice. It does not promise profits. Trading can lose money.
+- Contact: WhatsApp and email on https://zentraai.site/contact.html
+- Videos: https://www.youtube.com/@umerfxpro
+
+## Product
+- [Features](https://zentraai.site/features.html)
+- [Strategies](https://zentraai.site/strategies.html)
+- [How it works](https://zentraai.site/how.html)
+- [Plans](https://zentraai.site/plans.html)
+- [Questions](https://zentraai.site/questions.html)
+- [Contact](https://zentraai.site/contact.html)
+
+## Free guides
+- [AI trading bot for MT5, explained honestly](https://zentraai.site/ai-trading-bot-mt5.html): What an AI trading bot for MetaTrader 5 really does, what it cannot do, what it costs, and how to check one before you use real money.
+- [Gold trading bot for XAUUSD](https://zentraai.site/gold-trading-bot.html): How a gold trading bot for XAUUSD works on MetaTrader 5, which strategies it can use, which settings matter most, and why small accounts are difficult.
+- [Candle range theory (CRT)](https://zentraai.site/candle-range-theory.html): Candle range theory (CRT) in simple steps: the range candle, the sweep of one side, the entry, the stop loss and the target on gold and forex.
+- [What is a liquidity sweep?](https://zentraai.site/liquidity-sweep.html): What a liquidity sweep is, how to see the difference between a sweep and a breakout, and how traders place entry, stop loss and target on gold.
+- [What is an order block?](https://zentraai.site/order-block.html): What an order block is, how to find one on a gold or forex chart, where the stop loss goes and when an order block fails.
+- [Gold lot size, worked out simply](https://zentraai.site/gold-lot-size.html): How much is a $1 move on gold with 0.01, 0.10 and 1.00 lot? A simple formula and table to work out your XAUUSD lot size from risk and stop loss.
+- [The London breakout strategy](https://zentraai.site/london-breakout.html): The London breakout strategy step by step: mark the Asian range, wait for the break, place the stop, and know why many breakouts fail.
+- [How to backtest a strategy, honestly](https://zentraai.site/backtest-mt5.html): Backtest a trading strategy in MetaTrader 5 step by step, and learn the numbers that matter: drawdown, profit factor, number of trades and spread.
+- [Where to put a stop loss on gold](https://zentraai.site/stop-loss-gold.html): Where to place a stop loss on gold, how breakeven and trailing stops work, and why a stop that is too close loses more often.
+- [Why news moves gold](https://zentraai.site/gold-news-trading.html): Why gold moves on NFP, CPI and FOMC days, how to read forecast and actual numbers, and a simple plan for the minutes around big news.
