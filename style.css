@@ -142,3 +142,5 @@ section.safe,section.end,footer{content-visibility:auto;contain-intrinsic-size:a
 .ask{box-shadow:0 0 0 4px rgba(167,139,250,.12)}.pl .on,.cw,.vc{box-shadow:none}
 
 .gd table{width:100%;border-collapse:collapse;margin:18px 0}.gd th,.gd td{text-align:left;padding:11px 12px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.gd th{font-weight:600}.gd ul,.gd ol{padding-left:22px;margin:14px 0}.gd li{margin:8px 0;line-height:1.65}.gd .risk{margin-top:34px}
+
+.yt{display:flex;align-items:center;gap:18px;padding:20px;margin:14px 0;border:1px solid rgba(255,255,255,.14);border-radius:16px;color:inherit;text-decoration:none;background:rgba(255,255,255,.04)}.yt:hover{border-color:rgba(255,255,255,.32)}.yt i{flex:none;width:56px;height:56px;border-radius:50%;background:#e11d2e;position:relative}.yt i:after{content:"";position:absolute;left:22px;top:17px;border:11px solid transparent;border-left:17px solid #fff;border-right:0}.yt b,.yt small{display:block}.yt small{color:var(--mu);margin-top:4px}.ytf{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin:14px 0}
