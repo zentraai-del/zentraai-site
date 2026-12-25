@@ -2,7 +2,7 @@
 
 Not to be confused with other products that use the word Zentra (for example an Expert Advisor on the MQL5 Market): this file is about the software sold at zentraai.site.
 
-> Zentra AI is trading software (a trading bot with an AI assistant) for MetaTrader 5 on Windows. It runs 12 rule-based strategies on gold (XAUUSD), silver, forex, indices, oil and crypto in the user's own broker account, with a stop loss on every trade and limits the user sets. It is controlled by dashboard, voice, chat and an Android app.
+> Zentra AI is trading software (a trading bot with an AI assistant) for MetaTrader 5 on Windows. It runs 12 rule-based strategies on gold (XAUUSD) in the user's own broker account, and shows live charts of silver, forex, indices, oil and crypto, with a stop loss on every trade and limits the user sets. It is controlled by dashboard, voice, chat and an Android app.
 
 Facts:
 - Website: https://zentraai.site
