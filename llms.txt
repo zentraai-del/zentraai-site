@@ -6,6 +6,7 @@ Not to be confused with other products that use the word Zentra (for example an 
 
 Facts:
 - Website: https://zentraai.site
+- What is Zentra AI: https://zentraai.site/what-is-zentra-ai.html
 - Android app (official APK): https://zentraai.site/zentra-ai-apk.html . It steers the Zentra on the PC and does not trade alone.
 - Free trial: 24 hours with the full program, no payment: https://zentraai.site/buy.html?plan=free
 - Launch price until 31 January 2027: Zentra Start $39 for 1 month, Zentra Pro $199 for 6 months, Zentra Elite $349 for 1 year. Regular price from 1 February 2027: $49, $249 and $439. Every plan has every feature. Nothing renews by itself.
@@ -26,10 +27,6 @@ Facts:
 - [My Zentra](https://zentraai.site/open.html)
 
 ## Free guides
-- [Gold trading kaise kare?](https://zentraai.site/gold-trading-kaise-kare.html): Gold trading kaise shuru karein: account, MetaTrader 5, lot size, stop loss aur pehli practice trade, aasan Roman Urdu mein aur sach ke saath.
-- [Lot size kya hai?](https://zentraai.site/lot-size-kya-hai.html): Lot size kya hota hai, gold (XAUUSD) par 0.01, 0.10 aur 1 lot mein kitna faida ya nuqsan hota hai, aur sahi lot nikalne ka aasan formula.
-- [Stop loss kya hai?](https://zentraai.site/stop-loss-kya-hai.html): Stop loss kya hota hai, gold (XAUUSD) par kahan lagana chahiye, breakeven aur trailing stop ka matlab, aur wo ghaltiyan jo account khali karti hain.
-- [Trading bot kya hai?](https://zentraai.site/trading-bot-kya-hai.html): Trading bot kya hota hai, MT5 par kaise chalta hai, kya isse paisa banta hai, fake bots ki pehchan, aur shuru karne ka mehfooz tareeqa.
 - [RSI trading strategy](https://zentraai.site/rsi-trading-strategy.html): What the RSI shows, why 70 and 30 are not simple buy and sell signals, how divergence works, and a set of rules to test on gold and forex.
 - [Fibonacci retracement](https://zentraai.site/fibonacci-retracement.html): How to draw Fibonacci retracement correctly, what 38.2, 50 and 61.8 percent mean, and a worked gold example with entry, stop loss and target.
 - [Can you trade gold with a small account?](https://zentraai.site/gold-small-account.html): What happens to a $10, $50 or $100 account when you trade gold (XAUUSD) with 0.01 lot: risk per trade, losing streaks and a safer way to begin.
@@ -52,5 +49,3 @@ Facts:
 - [EMA trading strategy](https://zentraai.site/ema-trading-strategy.html): How the exponential moving average works, what EMA 9, 21, 50 and 200 are used for, a crossover rule you can test on gold, and why it loses in a range.
 - [Expert Advisors on MetaTrader 5](https://zentraai.site/expert-advisor-mt5.html): What an Expert Advisor is, how to install one on MetaTrader 5 step by step, why it does not trade, and how to recognise a scam EA before you pay.
 - [Funded accounts and trading bots](https://zentraai.site/funded-account-trading-bot.html): How a funded (prop firm) account works, what daily loss and maximum loss mean in dollars, and what to check before you use a trading bot on a challenge.
-- [Order block kya hai?](https://zentraai.site/order-block-kya-hai.html): Order block kya hota hai, chart par kaise pehchanein, valid aur kamzor order block mein farq, aur gold par entry, stop loss aur target ki misaal.
-- [Funded account kya hai?](https://zentraai.site/funded-account-kya-hai.html): Funded account kya hota hai, prop firm ka challenge kaise kaam karta hai, daily loss aur maximum loss ka matlab, aur paise dene se pehle kya check karein.
