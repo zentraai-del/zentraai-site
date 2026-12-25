@@ -352,3 +352,6 @@ main>section:not(:first-child):not(#reviews){content-visibility:auto;contain-int
 .text ul{padding-left:20px;display:grid;gap:8px;color:var(--mu)}
 .dda summary:before{content:none!important}.dda summary:after{position:static;background:none;flex:none;margin:0 4px 0 12px}
 .dda[open] summary:after{content:""}
+
+/* the three steps of a review: one below the other, each with a full line */
+.rvw ol.rv3{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}.rvw ol.rv3 li{text-wrap:pretty}.rvw ol.rv3 b{display:block;font-size:1.06rem}.rvw ol.rv3 span{display:block;margin-top:2px;line-height:1.5}

@@ -99,7 +99,7 @@ if($('ob')){const k=location.hash.slice(1)||kept(),B=$('ob');let was=-1,wait=200
 /* My Zentra: opens the program on this PC, or finds the order page again with a code by email */
 if($('mz')){const F=$('mz'),e=$('mze'),c=$('mzc'),b=$('mzb'),m=$('mzm');let sent='';if(PHONE){$('mzo').hidden=true;$('mzp').hidden=false;}if(kept()){$('mzk').hidden=false;$('mzk').href='order.html#'+kept();}
  F.onsubmit=async x=>{x.preventDefault();const v=e.value.trim().toLowerCase();if(!isMail(v)){m.textContent='Check your email address.';return e.focus();}b.disabled=true;m.textContent='';
-  if(sent!==v){const j=await call('/w/in',{e:v});if(j&&j.ok){sent=v;$('mzl').hidden=false;b.textContent='Open my Zentra';m.textContent='If this email has Zentra, a code arrives within a minute. Look in Spam too.';c.focus();}else m.textContent=j?j.msg:'We cannot reach our server at the moment. Please try again in a few minutes.';}
+  if(sent!==v){const j=await call('/w/in',{e:v});if(j&&j.ok){sent=v;$('mzl').hidden=false;b.textContent='Open my Zentra';m.textContent='The code arrives within a minute if this email has an order or a free trial. Look in Spam too. No email? Then use the address from your order, or start with 24 hours free.';c.focus();}else m.textContent=j?j.msg:'We cannot reach our server at the moment. Please try again in a few minutes.';}
   else{const j=await call('/w/in2',{e:v,c:c.value});if(j&&j.ok){keep(j.k);location.href='order.html#'+j.k;return;}m.textContent=j?j.msg:'We cannot reach our server at the moment. Please try again in a few minutes.';c.focus();}b.disabled=false;};
  e.oninput=()=>{if(sent){sent='';$('mzl').hidden=true;b.textContent='Send me a code';}};}
 
