@@ -52,6 +52,14 @@ addEventListener('resize',()=>draw(1));pick(0);}
 if($('sg')){[...$('sg').children].forEach((a,i)=>{const c=a.firstElementChild;
  const K=make(i);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){paint(c,i,K,1);o.disconnect();}},{rootMargin:'600px'}).observe(c);if(!calm)a.onmouseenter=()=>play(p=>paint(c,i,K,p));addEventListener('resize',()=>paint(c,i,K,1));});}
 
+/* brokers page: the whole list comes when the page is quiet, the search runs in the browser */
+if($('brq')){const U=$('brl'),C=+U.dataset.c,Rw=+U.dataset.r,Q=$('brq'),N=$('brn'),first=U.innerHTML,note=N.textContent;let L=null,k='';
+ const n=t=>t.toLowerCase().normalize('NFD').replace(/[^\p{L}\p{N}]/gu,'');
+ const load=()=>L?Promise.resolve():(load.p=load.p||fetch('brokers.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(j=>{L=j.map(x=>[...x.slice(0,4),n(x[1]+(x[4]||''))]);}).catch(e=>{load.p=0;throw e;}));
+ const row=x=>{const l=document.createElement('li'),i=document.createElement('i'),s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');i.className='bl';if(x[3]>=0)i.style.backgroundPosition=(x[3]%C*100/(C-1))+'% '+((x[3]/C|0)*100/Math.max(1,Rw-1))+'%';else{i.classList.add('no');i.textContent=x[1][0].toUpperCase();}b.textContent=x[1];m.textContent=x[0]==='x'?'No MetaTrader 5':(x[0]==='f'?'Funded firm':'Broker')+(x[2]?', '+x[2]+(x[2]>1?' servers':' server'):'');s.append(b,m);l.append(i,s);return l;};
+ const run=()=>load().then(()=>{const q=n(Q.value);if(!q&&!k){U.innerHTML=first;N.textContent=note;return;}const A=L.filter(x=>(!k||x[0]===k)&&x[4].includes(q));A.sort((a,b)=>b[4].startsWith(q)-a[4].startsWith(q));U.replaceChildren(...A.slice(0,60).map(row));N.textContent=A.length?A.length.toLocaleString('en')+(A.length>1?' names found':' name found')+(A.length>60?', the first 60 are shown.':'.'):'Not in the list. You can still write the server name of your broker yourself in Zentra.';}).catch(()=>{N.textContent='The list could not be loaded. Please check your internet and try again.';});
+ Q.oninput=run;Q.onfocus=()=>load().catch(()=>{});document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b));run();});}
+
 /* the next page is fetched when the finger or mouse comes near its link: it opens at once */
 {const got=new Set([location.pathname]),near=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.target||got.has(a.pathname)||navigator.connection&&navigator.connection.saveData)return;got.add(a.pathname);const l=document.createElement('link');l.rel='prefetch';l.href=a.pathname+a.search;document.head.append(l);};document.addEventListener('pointerover',near,{passive:true});document.addEventListener('touchstart',near,{passive:true});}
 /* a lesson: the YouTube player is loaded only on a click */

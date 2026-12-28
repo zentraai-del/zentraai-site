@@ -367,3 +367,10 @@ main>section:not(:first-child):not(#reviews){content-visibility:auto;contain-int
 
 /* 29 December: dark check window */
 .bw{background:#120e28;color:#f1f1fd;border:1px solid #3d3470;box-shadow:0 18px 30px -18px #000}.bw .wb{background:#1b1538;border-color:#322a5e}.bw .wb i{background:#5d529a}.bw .wb span{color:#b3abdc}.cks p{border-color:#2a2350}.cks em{color:#b3abdc}.fc{box-shadow:0 16px 26px -16px #000}
+/* brokers page */
+.bst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px;max-width:820px}.bst div{padding:20px 22px;border-radius:18px;background:#15102e;border:1px solid #322a5e}.bst b{display:block;font-size:clamp(1.5rem,4.4vw,2.7rem);line-height:1.1;color:#fff}.bst span{color:#b3abdc}
+.bsr{display:grid;gap:12px;max-width:820px}.bsr label{font-weight:650;font-size:1.1rem}.bsr input{width:100%;padding:16px 18px;font-size:1.1rem;border-radius:14px;border:1px solid #4a4090;background:#120e28;color:#fff}.bsf{display:flex;flex-wrap:wrap;gap:8px}.bsf button{padding:10px 16px;border-radius:12px;border:1px solid #3a3266;background:#15102e;color:#d9d4f5;font:inherit;cursor:pointer}.bsf [aria-pressed=true]{background:#6d28d9;border-color:#8b5cf6;color:#fff}
+.brl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:10px}.brl li{display:flex;align-items:center;gap:13px;margin:0;padding:11px 13px;min-width:0;border-radius:14px;background:#110d25;border:1px solid #2a2350}.brl span{min-width:0}.brl b{display:block;overflow-wrap:anywhere;line-height:1.25}.brl small{color:#a9a2d0}
+.bl{flex:none;width:42px;height:42px;border-radius:11px;background:#fff url(brokers.webp) no-repeat;background-size:3200% 2600%}.bl.no{display:grid;place-items:center;background:#33297a;color:#fff;font-style:normal;font-weight:700}.ffl{margin:18px 0}
+@media(min-width:901px) and (max-width:1220px){#menu{gap:13px}#menu a{font-size:.86rem}header .logo{font-size:1.02rem}}@media(min-width:901px) and (max-width:1010px){#menu a[href='contact.html']{display:none}}
+@media(max-width:620px){.bst{gap:9px}.bst div{padding:14px 12px}.bst span{font-size:.9rem}}

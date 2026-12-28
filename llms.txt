@@ -20,6 +20,7 @@ Facts:
 ## Product
 - [Features](https://zentraai.site/features.html)
 - [Strategies](https://zentraai.site/strategies.html)
+- [Brokers](https://zentraai.site/brokers.html)
 - [How it works](https://zentraai.site/how.html)
 - [Plans](https://zentraai.site/plans.html)
 - [Questions](https://zentraai.site/questions.html)
