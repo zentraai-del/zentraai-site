@@ -43,6 +43,8 @@ Facts:
 - [How to backtest a strategy, honestly](https://zentraai.site/backtest-mt5.html): Backtest a trading strategy in MetaTrader 5 step by step, and learn the numbers that matter: drawdown, profit factor, number of trades and spread.
 - [Where to put a stop loss on gold](https://zentraai.site/stop-loss-gold.html): Where to place a stop loss on gold, how breakeven and trailing stops work, and why a stop that is too close loses more often.
 - [Why news moves gold](https://zentraai.site/gold-news-trading.html): Why gold moves on NFP, CPI and FOMC days, how to read forecast and actual numbers, and a simple plan for the minutes around big news.
+- [Trading bot for Android](https://zentraai.site/trading-bot-for-android.html): MetaTrader 5 for Android cannot run an EA or a trading bot. What a trading robot APK really does, and three ways to use a bot from your phone.
+- [MT5 server time explained](https://zentraai.site/mt5-server-time.html): The clock in MetaTrader 5 is the time of your broker's server. How to find its time zone, why it changes in summer, and what it means for gold and bots.
 - [How to find your MT5 server name](https://zentraai.site/mt5-server-name.html): Where to find the MT5 server name of your broker, how to log in on PC and phone, and why the number at the end of the server matters.
 - [MT5 login failed: causes and fixes](https://zentraai.site/mt5-login-failed.html): MetaTrader 5 says invalid account, authorization failed or no connection? Go through the causes in order and get back into your account.
 - [Gold trading app for Android](https://zentraai.site/gold-trading-app.html): Broker app, MetaTrader 5, signal app or bot remote? What each gold trading app really does, how to spot a fake APK, and how the Zentra AI app works.
