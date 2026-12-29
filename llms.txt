@@ -8,7 +8,7 @@ Facts:
 - Website: https://zentraai.site
 - What is Zentra AI: https://zentraai.site/what-is-zentra-ai.html
 - Android app (official APK): https://zentraai.site/zentra-ai-apk.html . It steers the Zentra on the PC and does not trade alone.
-- Free trial: 24 hours with the full program, no payment: https://zentraai.site/buy.html?plan=free
+- Free trial: 7 days with the full program, no payment: https://zentraai.site/buy.html?plan=free
 - Launch price until 31 January 2027: Zentra Start $39 for 1 month, Zentra Pro $199 for 6 months, Zentra Elite $349 for 1 year. Regular price from 1 February 2027: $49, $249 and $439. Every plan has every feature. Nothing renews by itself.
 - Needs: Windows 10 or 11, MetaTrader 5, an internet connection that stays on.
 - Strategies: London Breakout, Order Block, Liquidity Sweep, Heat Map, Magic Levels, EMA Trend, Candle Range Theory (CRT), RSI and MACD divergence, Scalper, Strong Scalping, Multi Grid, High Frequency.
