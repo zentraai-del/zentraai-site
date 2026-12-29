@@ -383,3 +383,7 @@ main>section:is(.sl,.why,.sfw,.whs,.rvw,.plg,.head,.end){background:#07060f url(
 .gl{background:url(bg-gl.webp) 0 0/100% 100% no-repeat}.gl.on{background:url(bg-go.webp) 0 0/100% 100% no-repeat}.gl.fr{background:url(bg-gf.webp) 0 0/100% 100% no-repeat}
 .rdr{background:url(bg-rd.webp) 0 0/100% 100% no-repeat}.wo2{background:url(bg-wo.webp) 0 0/100% 100% no-repeat}.orb i.r2{background:url(bg-r2.webp) 0 0/100% 100% no-repeat}.plg:before{background:url(bg-pg.webp) 0 0/100% 100% no-repeat}
 .az article,.hw article{background:#130f27}.fc{background:#1e1250}.lmt i{background:#b9475f}.ft .y{background:#1b1a4c}
+/* brokers page, picture and more */
+.bhd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}.bpi{display:block;width:100%;height:auto;border-radius:22px;border:1px solid #4a3d8a}
+.bct{margin:20px 0 0;color:#b3abdc}.bct b{color:#fff}.brm{display:block;margin:22px auto 0}.brm[hidden]{display:none}
+@media(max-width:900px){.bhd{grid-template-columns:minmax(0,1fr)}}
